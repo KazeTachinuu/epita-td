@@ -13,6 +13,9 @@
 //
 // =============================================================================
 
+// Import Font Awesome for elegant icons
+#import "@preview/fontawesome:0.6.0": fa-icon
+
 // -----------------------------------------------------------------------------
 // ICONS
 // -----------------------------------------------------------------------------
@@ -22,16 +25,16 @@
 ///
 /// -> dictionary
 #let icons = (
-  question:    sym.quest,
-  response:    sym.checkmark,
-  command:     sym.triangle.r.small,
-  important:   sym.excl,
-  tip:         sym.star,
-  requirement: sym.arrow.r,
-  result:      sym.checkmark,
-  scope:       sym.circle.stroked.small,
-  info:        "i",
-  example:     sym.diamond.stroked.small,
+  question:    fa-icon("circle-question"),
+  response:    fa-icon("circle-check"),
+  command:     fa-icon("terminal"),
+  important:   fa-icon("triangle-exclamation"),
+  tip:         fa-icon("lightbulb"),
+  requirement: fa-icon("list-check"),
+  result:      fa-icon("arrow-right"),
+  scope:       fa-icon("bullseye"),
+  info:        fa-icon("circle-info"),
+  example:     fa-icon("book"),
 )
 
 // -----------------------------------------------------------------------------
