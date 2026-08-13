@@ -1,6 +1,4 @@
-// =============================================================================
 // BOXES - Semantic content boxes
-// =============================================================================
 //
 // Provides styled boxes for different content types.
 // All boxes support customization via optional parameters.
@@ -11,14 +9,11 @@
 // - color:     Override the box color
 // - breakable: Allow page breaks inside the box
 //
-// =============================================================================
 
 #import "../colors.typ": colors, box-colors
 #import "../config.typ": icons, titles, question-format, format-question-num
 
-// -----------------------------------------------------------------------------
 // QUESTION COUNTER
-// -----------------------------------------------------------------------------
 
 /// Counter for auto-numbered questions.
 /// Use `reset-questions()` to reset or set to a specific value.
@@ -40,9 +35,7 @@
   question-counter.update(value)
 }
 
-// -----------------------------------------------------------------------------
 // CORE BOX BUILDER
-// -----------------------------------------------------------------------------
 
 /// Internal function to create styled boxes.
 /// All public box functions use this as their base.
@@ -100,9 +93,7 @@
   )
 }
 
-// -----------------------------------------------------------------------------
 // QUESTION BOXES
-// -----------------------------------------------------------------------------
 
 /// Auto-numbered question box.
 /// Each call increments the question counter.
@@ -184,9 +175,7 @@
   )
 }
 
-// -----------------------------------------------------------------------------
 // RESPONSE BOXES
-// -----------------------------------------------------------------------------
 
 /// Response/answer box with title bar.
 ///
@@ -236,9 +225,7 @@
   styled-box(color: color, breakable: breakable, body)
 }
 
-// -----------------------------------------------------------------------------
 // COMMAND BOX
-// -----------------------------------------------------------------------------
 
 /// Terminal/command box for shell commands or code snippets.
 ///
@@ -275,9 +262,7 @@
   )
 }
 
-// -----------------------------------------------------------------------------
 // CALLOUT BOXES
-// -----------------------------------------------------------------------------
 
 /// Important/warning notice box.
 /// Use for critical information the reader must not miss.
@@ -381,9 +366,7 @@
   )
 }
 
-// -----------------------------------------------------------------------------
 // STATUS BOXES
-// -----------------------------------------------------------------------------
 
 /// Prerequisites/requirements box.
 /// Use to list what readers need before starting.
@@ -454,9 +437,7 @@
   )
 }
 
-// -----------------------------------------------------------------------------
 // CONTEXT BOXES
-// -----------------------------------------------------------------------------
 
 /// Scope/boundaries box.
 /// Use to define what is covered or evaluated.
@@ -529,9 +510,7 @@
   )
 }
 
-// -----------------------------------------------------------------------------
 // GENERIC / CUSTOM BOX
-// -----------------------------------------------------------------------------
 
 /// Create a fully custom box with any title, icon, and color.
 /// Use this when the predefined boxes don't fit your needs.
@@ -583,9 +562,7 @@
   styled-box(color: color, breakable: breakable, body)
 }
 
-// -----------------------------------------------------------------------------
 // FRENCH ALIASES
-// -----------------------------------------------------------------------------
 
 /// Alias for `question`.
 #let que = question

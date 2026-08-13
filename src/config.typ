@@ -1,6 +1,4 @@
-// =============================================================================
 // CONFIG - Default configuration and labels
-// =============================================================================
 //
 // This file centralizes ALL customizable text, icons, and defaults.
 // Users can override any of these when calling functions.
@@ -11,14 +9,11 @@
 //
 //   Option 2: Edit this file directly for project-wide changes
 //
-// =============================================================================
 
 // Import Font Awesome for elegant icons
 #import "@preview/fontawesome:0.6.0": fa-icon
 
-// -----------------------------------------------------------------------------
 // ICONS
-// -----------------------------------------------------------------------------
 
 /// Default icons for each box type.
 /// Set any value to `none` to hide that icon.
@@ -37,9 +32,7 @@
   example:     fa-icon("book"),
 )
 
-// -----------------------------------------------------------------------------
 // BOX TITLES
-// -----------------------------------------------------------------------------
 
 /// Default titles for each box type (French).
 /// All are overridable per-call via the `title` parameter.
@@ -58,9 +51,7 @@
   example:     "Exemple",
 )
 
-// -----------------------------------------------------------------------------
 // QUESTION NUMBERING
-// -----------------------------------------------------------------------------
 
 /// Format string for question numbering.
 /// Use `{num}` as placeholder for the question number.
@@ -74,9 +65,7 @@
 /// -> str
 #let question-format = "Question {num}"
 
-// -----------------------------------------------------------------------------
 // TITLE PAGE LABELS
-// -----------------------------------------------------------------------------
 
 /// Labels shown in the metadata card on the title page.
 ///
@@ -87,9 +76,7 @@
   date:    "Date",
 )
 
-// -----------------------------------------------------------------------------
 // DATE FORMAT
-// -----------------------------------------------------------------------------
 
 /// How dates are displayed throughout the document.
 /// Uses Typst datetime format strings.
@@ -103,9 +90,7 @@
 /// -> str
 #let date-format = "[day]/[month]/[year]"
 
-// -----------------------------------------------------------------------------
 // LANGUAGE PRESETS
-// -----------------------------------------------------------------------------
 
 /// Ready-to-use language presets.
 /// Use these to quickly switch all labels to a different language.
@@ -160,9 +145,7 @@
   ),
 )
 
-// -----------------------------------------------------------------------------
 // HELPER FUNCTIONS
-// -----------------------------------------------------------------------------
 
 /// Format a question number using the configured format string.
 ///

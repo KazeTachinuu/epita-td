@@ -1,6 +1,4 @@
-// =============================================================================
 // COLORS - Color palette and utilities
-// =============================================================================
 //
 // This file defines all colors used in the template.
 // Edit here to customize the look and feel.
@@ -9,11 +7,8 @@
 // - Change `catppuccin` values to use different base colors
 // - Change `colors` mappings to reassign semantic meanings
 //
-// =============================================================================
 
-// -----------------------------------------------------------------------------
 // BASE PALETTE (Catppuccin Macchiato)
-// -----------------------------------------------------------------------------
 
 /// Base color palette using Catppuccin Macchiato theme.
 /// Replace these values with your own colors if desired.
@@ -36,9 +31,7 @@
   flamingo: rgb("#f0c6c6"),  // Scope, boundaries
 )
 
-// -----------------------------------------------------------------------------
 // SEMANTIC COLORS
-// -----------------------------------------------------------------------------
 
 /// Semantic color mappings for document elements.
 /// Maps purpose to actual color values.
@@ -64,9 +57,7 @@
   text:        catppuccin.text,      // Main text color
 )
 
-// -----------------------------------------------------------------------------
 // COLOR UTILITIES
-// -----------------------------------------------------------------------------
 
 /// Generate a color scheme for boxes from a base accent color.
 /// Returns a dictionary with `bg`, `border`, and `title-bg` colors.
