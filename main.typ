@@ -1,14 +1,10 @@
-// =============================================================================
 // Example TD document - Showcasing template features
-// =============================================================================
 // Compile: typst compile main.typ
 // Watch:   typst watch main.typ
 
 #import "src/lib.typ": *
 
-// =============================================================================
 // DOCUMENT SETUP
-// =============================================================================
 // All parameters are optional with sensible defaults.
 // Uncomment and modify as needed.
 
@@ -30,9 +26,7 @@
   // header-right: "Custom Right",
 )
 
-// =============================================================================
 // CONTENT
-// =============================================================================
 
 = Introduction
 
@@ -77,10 +71,6 @@ de travaux dirigés.
   + Deuxième élément
   + Troisième élément
   ```
-
-  + Premier élément
-  + Deuxième élément
-  + Troisième élément
 ]
 
 == Exercice pratique
@@ -266,17 +256,6 @@ Voici un aperçu de toutes les boîtes sémantiques du template :
 
 #example[
   `example` : Pour les exemples et démonstrations.
-
-  ```c
-  int fibonacci(int n) {
-      int a = 0, b = 1;
-      while (n-- > 0) {
-          b = a + b;
-          a = b - a;
-      }
-      return a;
-  }
-  ```
 ]
 
 = Alias français
@@ -363,10 +342,10 @@ Référence : voir @fig:logo.
 
 #info[
   CeTZ est la bibliothèque de dessin pour Typst.
-  Import : `#import "@preview/cetz:0.3.4"`
+  Import : `#import "@preview/cetz:0.5.3"`
 ]
 
-#import "@preview/cetz:0.3.4": canvas, draw
+#import "@preview/cetz:0.5.3": canvas, draw
 
 #figure(
   canvas(length: 1cm, {

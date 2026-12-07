@@ -11,7 +11,7 @@
 //
 
 // Import Font Awesome for elegant icons
-#import "@preview/fontawesome:0.6.0": fa-icon
+#import "@preview/fontawesome:0.6.2": fa-icon
 
 // ICONS
 
@@ -32,25 +32,6 @@
   example:     fa-icon("book"),
 )
 
-// BOX TITLES
-
-/// Default titles for each box type (French).
-/// All are overridable per-call via the `title` parameter.
-///
-/// -> dictionary
-#let titles = (
-  question:    "Question",
-  response:    "Réponse",
-  command:     "Commande",
-  important:   "Important",
-  tip:         "Astuce",
-  info:        "Information",
-  requirement: "Prérequis",
-  result:      "Résultat",
-  scope:       "Périmètre",
-  example:     "Exemple",
-)
-
 // QUESTION NUMBERING
 
 /// Format string for question numbering.
@@ -64,17 +45,6 @@
 ///
 /// -> str
 #let question-format = "Question {num}"
-
-// TITLE PAGE LABELS
-
-/// Labels shown in the metadata card on the title page.
-///
-/// -> dictionary
-#let titlepage-labels = (
-  authors: "Auteur(s)",
-  group:   "Groupe",
-  date:    "Date",
-)
 
 // DATE FORMAT
 
@@ -92,14 +62,9 @@
 
 // LANGUAGE PRESETS
 
-/// Ready-to-use language presets.
-/// Use these to quickly switch all labels to a different language.
-///
-/// Example usage:
-/// ```typst
-/// #import "src/config.typ": lang-presets
-/// // Then use lang-presets.en.titles.question etc.
-/// ```
+/// Box titles and title page labels per language.
+/// The preset matching the document language (`lang`) is used,
+/// falling back to French. Add a language by adding a key here.
 ///
 /// -> dictionary
 #let lang-presets = (
@@ -116,7 +81,6 @@
       scope:       "Périmètre",
       example:     "Exemple",
     ),
-    question-format: "Question {num}",
     titlepage-labels: (
       authors: "Auteur(s)",
       group:   "Groupe",
@@ -136,7 +100,6 @@
       scope:       "Scope",
       example:     "Example",
     ),
-    question-format: "Question {num}",
     titlepage-labels: (
       authors: "Author(s)",
       group:   "Group",
@@ -144,6 +107,18 @@
     ),
   ),
 )
+
+/// Preset for a language code, French if the language has none.
+///
+/// - lang (str): Language code such as "fr" or "en".
+/// -> dictionary
+#let preset-for(lang) = lang-presets.at(lang, default: lang-presets.fr)
+
+/// Default (French) box titles.
+#let titles = lang-presets.fr.titles
+
+/// Default (French) title page labels.
+#let titlepage-labels = lang-presets.fr.titlepage-labels
 
 // HELPER FUNCTIONS
 

@@ -11,7 +11,7 @@
 //
 
 #import "../colors.typ": colors, box-colors
-#import "../config.typ": icons, titles, question-format, format-question-num
+#import "../config.typ": icons, preset-for, question-format, format-question-num
 
 // QUESTION COUNTER
 
@@ -175,392 +175,72 @@
   )
 }
 
-// RESPONSE BOXES
+// PRESET BOXES
 
-/// Response/answer box with title bar.
+/// Build a titled box whose default title and icon come from `config.typ`.
+/// The default title follows the document language.
+/// Every preset accepts `title`, `icon`, `color` and `breakable` overrides.
 ///
-/// ```example
-/// #response[
-///   The answer is 42.
-/// ]
-/// ```
-///
-/// - title (auto, content): Override the title.
-/// - icon (auto, content, none): Override the icon.
-/// - color (color): Override the box color.
-/// - breakable (bool): Allow page breaks inside the box.
-/// - body (content): The response content.
-/// -> content
-#let response(
+/// - kind (str): Key into the `titles` and `icons` dictionaries.
+/// - default-color (color): Accent color used when `color` is not given.
+/// -> function
+#let preset-box(kind, default-color) = (
   title: auto,
   icon: auto,
-  color: colors.response,
+  color: default-color,
   breakable: false,
   body,
-) = {
-  let actual-title = if title == auto { titles.response } else { title }
-  let actual-icon = if icon == auto { icons.response } else { icon }
-
-  styled-box(
-    color: color,
-    title: actual-title,
-    icon: actual-icon,
-    breakable: breakable,
-    body
-  )
-}
-
-/// Response box without title bar (inline style).
-/// Useful for brief answers or inline content.
-///
-/// - color (color): Override the box color.
-/// - breakable (bool): Allow page breaks inside the box.
-/// - body (content): The response content.
-/// -> content
-#let response-inline(
-  color: colors.response,
-  breakable: false,
+) => context styled-box(
+  color: color,
+  title: if title == auto { preset-for(text.lang).titles.at(kind) } else { title },
+  icon: if icon == auto { icons.at(kind) } else { icon },
+  breakable: breakable,
   body,
-) = {
-  styled-box(color: color, breakable: breakable, body)
-}
+)
 
-// COMMAND BOX
+/// Response/answer box.
+#let response = preset-box("response", colors.response)
 
 /// Terminal/command box for shell commands or code snippets.
-///
-/// ```example
-/// #cmd[
-///   ```bash
-///   typst compile main.typ
-///   ```
-/// ]
-/// ```
-///
-/// - title (auto, content): Override the title.
-/// - icon (auto, content, none): Override the icon.
-/// - color (color): Override the box color.
-/// - breakable (bool): Allow page breaks inside the box.
-/// - body (content): The command content.
-/// -> content
-#let cmd(
-  title: auto,
-  icon: auto,
-  color: colors.command,
-  breakable: false,
-  body,
-) = {
-  let actual-title = if title == auto { titles.command } else { title }
-  let actual-icon = if icon == auto { icons.command } else { icon }
+#let cmd = preset-box("command", colors.command)
 
-  styled-box(
-    color: color,
-    title: actual-title,
-    icon: actual-icon,
-    breakable: breakable,
-    body
-  )
-}
-
-// CALLOUT BOXES
-
-/// Important/warning notice box.
-/// Use for critical information the reader must not miss.
-///
-/// ```example
-/// #important[
-///   Do not forget to save your work!
-/// ]
-/// ```
-///
-/// - title (auto, content): Override the title.
-/// - icon (auto, content, none): Override the icon.
-/// - color (color): Override the box color.
-/// - breakable (bool): Allow page breaks inside the box.
-/// - body (content): The important content.
-/// -> content
-#let important(
-  title: auto,
-  icon: auto,
-  color: colors.warning,
-  breakable: false,
-  body,
-) = {
-  let actual-title = if title == auto { titles.important } else { title }
-  let actual-icon = if icon == auto { icons.important } else { icon }
-
-  styled-box(
-    color: color,
-    title: actual-title,
-    icon: actual-icon,
-    breakable: breakable,
-    body
-  )
-}
+/// Important/warning notice the reader must not miss.
+#let important = preset-box("important", colors.warning)
 
 /// Tip/hint box.
-/// Use for helpful suggestions or shortcuts.
-///
-/// ```example
-/// #tip[
-///   Use `typst watch` for live preview!
-/// ]
-/// ```
-///
-/// - title (auto, content): Override the title.
-/// - icon (auto, content, none): Override the icon.
-/// - color (color): Override the box color.
-/// - breakable (bool): Allow page breaks inside the box.
-/// - body (content): The tip content.
-/// -> content
-#let tip(
-  title: auto,
-  icon: auto,
-  color: colors.response,
-  breakable: false,
-  body,
-) = {
-  let actual-title = if title == auto { titles.tip } else { title }
-  let actual-icon = if icon == auto { icons.tip } else { icon }
+#let tip = preset-box("tip", colors.response)
 
-  styled-box(
-    color: color,
-    title: actual-title,
-    icon: actual-icon,
-    breakable: breakable,
-    body
-  )
-}
-
-/// Information box.
-/// Use for neutral supplementary information.
-///
-/// ```example
-/// #info[
-///   See the official docs at typst.app/docs
-/// ]
-/// ```
-///
-/// - title (auto, content): Override the title.
-/// - icon (auto, content, none): Override the icon.
-/// - color (color): Override the box color.
-/// - breakable (bool): Allow page breaks inside the box.
-/// - body (content): The info content.
-/// -> content
-#let info(
-  title: auto,
-  icon: auto,
-  color: colors.metadata,
-  breakable: false,
-  body,
-) = {
-  let actual-title = if title == auto { titles.info } else { title }
-  let actual-icon = if icon == auto { icons.info } else { icon }
-
-  styled-box(
-    color: color,
-    title: actual-title,
-    icon: actual-icon,
-    breakable: breakable,
-    body
-  )
-}
-
-// STATUS BOXES
+/// Neutral supplementary information.
+#let info = preset-box("info", colors.metadata)
 
 /// Prerequisites/requirements box.
-/// Use to list what readers need before starting.
-///
-/// ```example
-/// #requirement[
-///   - Basic programming knowledge
-///   - Typst installed
-/// ]
-/// ```
-///
-/// - title (auto, content): Override the title.
-/// - icon (auto, content, none): Override the icon.
-/// - color (color): Override the box color.
-/// - breakable (bool): Allow page breaks inside the box.
-/// - body (content): The requirements content.
-/// -> content
-#let requirement(
-  title: auto,
-  icon: auto,
-  color: colors.requirement,
-  breakable: false,
-  body,
-) = {
-  let actual-title = if title == auto { titles.requirement } else { title }
-  let actual-icon = if icon == auto { icons.requirement } else { icon }
-
-  styled-box(
-    color: color,
-    title: actual-title,
-    icon: actual-icon,
-    breakable: breakable,
-    body
-  )
-}
+#let requirement = preset-box("requirement", colors.requirement)
 
 /// Result/output box.
-/// Use to display expected output or results.
-///
-/// ```example
-/// #result[
-///   Output: Hello, World!
-/// ]
-/// ```
-///
-/// - title (auto, content): Override the title.
-/// - icon (auto, content, none): Override the icon.
-/// - color (color): Override the box color.
-/// - breakable (bool): Allow page breaks inside the box.
-/// - body (content): The result content.
-/// -> content
-#let result(
-  title: auto,
-  icon: auto,
-  color: colors.response,
-  breakable: false,
-  body,
-) = {
-  let actual-title = if title == auto { titles.result } else { title }
-  let actual-icon = if icon == auto { icons.result } else { icon }
-
-  styled-box(
-    color: color,
-    title: actual-title,
-    icon: actual-icon,
-    breakable: breakable,
-    body
-  )
-}
-
-// CONTEXT BOXES
+#let result = preset-box("result", colors.response)
 
 /// Scope/boundaries box.
-/// Use to define what is covered or evaluated.
+#let scope = preset-box("scope", colors.scope)
+
+/// Example/demonstration box.
+#let example = preset-box("example", colors.timeline)
+
+// UNTITLED AND CUSTOM BOXES
+
+/// Fully custom box: pass any `title`, `icon` and `color`.
 ///
 /// ```example
-/// #scope[
-///   This exam covers chapters 1-5.
-/// ]
-/// ```
-///
-/// - title (auto, content): Override the title.
-/// - icon (auto, content, none): Override the icon.
-/// - color (color): Override the box color.
-/// - breakable (bool): Allow page breaks inside the box.
-/// - body (content): The scope content.
-/// -> content
-#let scope(
-  title: auto,
-  icon: auto,
-  color: colors.scope,
-  breakable: false,
-  body,
-) = {
-  let actual-title = if title == auto { titles.scope } else { title }
-  let actual-icon = if icon == auto { icons.scope } else { icon }
-
-  styled-box(
-    color: color,
-    title: actual-title,
-    icon: actual-icon,
-    breakable: breakable,
-    body
-  )
-}
-
-/// Example box.
-/// Use for demonstrations or sample content.
-///
-/// ```example
-/// #example[
-///   Here's how to write a function:
-///   ```typst
-///   #let greet(name) = [Hello, #name!]
-///   ```
-/// ]
-/// ```
-///
-/// - title (auto, content): Override the title.
-/// - icon (auto, content, none): Override the icon.
-/// - color (color): Override the box color.
-/// - breakable (bool): Allow page breaks inside the box.
-/// - body (content): The example content.
-/// -> content
-#let example(
-  title: auto,
-  icon: auto,
-  color: colors.timeline,
-  breakable: false,
-  body,
-) = {
-  let actual-title = if title == auto { titles.example } else { title }
-  let actual-icon = if icon == auto { icons.example } else { icon }
-
-  styled-box(
-    color: color,
-    title: actual-title,
-    icon: actual-icon,
-    breakable: breakable,
-    body
-  )
-}
-
-// GENERIC / CUSTOM BOX
-
-/// Create a fully custom box with any title, icon, and color.
-/// Use this when the predefined boxes don't fit your needs.
-///
-/// ```example
-/// #custom-box(
-///   title: "Note",
-///   icon: sym.note,
-///   color: colors.metadata,
-/// )[
+/// #custom-box(title: "Note", icon: sym.note, color: colors.metadata)[
 ///   A custom note box.
 /// ]
 /// ```
-///
-/// - title (content, none): Box title (omit for no header).
-/// - icon (content, none): Icon shown before the title.
-/// - color (color): Box accent color.
-/// - breakable (bool): Allow page breaks inside the box.
-/// - body (content): The box content.
-/// -> content
-#let custom-box(
-  title: none,
-  icon: none,
-  color: colors.question,
-  breakable: false,
-  body,
-) = {
-  styled-box(
-    color: color,
-    title: title,
-    icon: icon,
-    breakable: breakable,
-    body
-  )
-}
+#let custom-box = styled-box
 
 /// Simple colored box without header.
-/// Use for basic highlighted content.
-///
-/// - color (color): Box accent color.
-/// - breakable (bool): Allow page breaks inside the box.
-/// - body (content): The box content.
-/// -> content
-#let colorbox(
-  color: colors.question,
-  breakable: false,
-  body,
-) = {
-  styled-box(color: color, breakable: breakable, body)
-}
+#let colorbox = styled-box
+
+/// Response box without title bar, for brief answers.
+#let response-inline = styled-box.with(color: colors.response)
 
 // FRENCH ALIASES
 

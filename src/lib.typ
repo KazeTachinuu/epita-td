@@ -18,6 +18,7 @@
   titlepage-labels,
   date-format,
   lang-presets,
+  preset-for,
   format-question-num,
   format-date,
 )
@@ -191,7 +192,8 @@
     date: date,
     logo: logo-content,
     confidentiality: confidentiality,
-    labels: titlepage-labels,
+    labels: preset-for(lang).titlepage-labels
+      + if titlepage-labels == auto { (:) } else { titlepage-labels },
     date-fmt: date-fmt,
   )
 
@@ -199,11 +201,7 @@
 
   // TABLE OF CONTENTS
   if toc {
-    outline(
-      title: if lang == "fr" { "Table des matières" } else { "Table of Contents" },
-      indent: auto,
-      depth: 3,
-    )
+    outline(indent: auto, depth: 3) // title is localized by Typst
     pagebreak()
   }
 

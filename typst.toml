@@ -8,8 +8,9 @@ description = "Template for EPITA TD (Travaux Dirigés) documents with colored b
 repository = "https://github.com/KazeTachinuu/epita-td"
 keywords = ["template", "education", "french", "td", "epita"]
 categories = ["report", "paper"]
+exclude = ["example", "main.typ", "images/preview.png"]
 
 [template]
-path = "main.typ"
-entrypoint = "src/lib.typ"
+path = "template"
+entrypoint = "main.typ"
 thumbnail = "thumbnail.png"

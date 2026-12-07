@@ -53,15 +53,7 @@
   labels: auto,
   date-fmt: date-format,
 ) = {
-  // Resolve labels
-  let lbl = if labels == auto { titlepage-labels } else {
-    // Merge with defaults
-    let result = titlepage-labels
-    if "authors" in labels { result.authors = labels.authors }
-    if "group" in labels { result.group = labels.group }
-    if "date" in labels { result.date = labels.date }
-    result
-  }
+  let lbl = titlepage-labels + if labels == auto { (:) } else { labels }
 
   // PAGE SETUP
   set page(

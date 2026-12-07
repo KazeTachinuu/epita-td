@@ -76,17 +76,3 @@
   border:   base-color.darken(20%),
   title-bg: base-color.lighten(70%),
 )
-
-/// Lighten a color by a percentage.
-///
-/// - color (color): The color to lighten.
-/// - amount (ratio): Percentage to lighten (e.g., 50%).
-/// -> color
-#let lighten(color, amount) = color.lighten(amount)
-
-/// Darken a color by a percentage.
-///
-/// - color (color): The color to darken.
-/// - amount (ratio): Percentage to darken (e.g., 20%).
-/// -> color
-#let darken(color, amount) = color.darken(amount)
